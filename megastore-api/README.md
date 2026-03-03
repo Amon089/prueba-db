@@ -80,8 +80,7 @@ You can use the migration endpoint (`POST /api/migrate`) or insert manually in M
 - **Migration flow**: read excel → insert supplier/product/customer/order in SQL → insert transaction in Mongo.
 - **CRUD flow**: client → API → MySQL (products) → return data; on delete add log to Mongo.
 - **Analytics flow**: client → API → SQL JOINs or Mongo aggregation → return results.
-
-To make the diagrams, draw boxes for each step and arrows between them. Use any drawing tool (draw.io, pen and paper).
+- 
 
 ## Endpoints (list)
 
