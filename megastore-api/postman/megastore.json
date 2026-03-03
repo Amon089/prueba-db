@@ -1,0 +1,37 @@
+    {
+    "info": {
+        "name": "MegaStore API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [{ "key": "base", "value": "http://localhost:3000" }],
+    "item": [
+        {
+        "name": "Products",
+        "item": [
+            { "name": "Get All Products",   "request": { "method": "GET",    "url": "{{base}}/api/products" } },
+            { "name": "Get Product by ID",  "request": { "method": "GET",    "url": "{{base}}/api/products/1" } },
+            { "name": "Create Product",     "request": { "method": "POST",   "url": "{{base}}/api/products",
+            "body": { "mode": "raw", "raw": "{\"sku\":\"TEST-01\",\"name\":\"Test Product\",\"unit_price\":99.99,\"category\":\"Electronics\",\"supplier_id\":1}", "options": { "raw": { "language": "json" } } }
+            }},
+            { "name": "Update Product",     "request": { "method": "PUT",    "url": "{{base}}/api/products/1",
+            "body": { "mode": "raw", "raw": "{\"unit_price\":149.99}", "options": { "raw": { "language": "json" } } }
+            }},
+            { "name": "Delete Product",     "request": { "method": "DELETE", "url": "{{base}}/api/products/1" } }
+        ]
+        },
+        {
+        "name": "Analytics",
+        "item": [
+            { "name": "Supplier Analysis",    "request": { "method": "GET", "url": "{{base}}/api/analytics/suppliers" } },
+            { "name": "Customer History",     "request": { "method": "GET", "url": "{{base}}/api/analytics/customer-history/1" } },
+            { "name": "Top Products",         "request": { "method": "GET", "url": "{{base}}/api/analytics/top-products?category=Electronics" } }
+        ]
+        },
+        {
+        "name": "Migration",
+        "item": [
+            { "name": "Run Migration", "request": { "method": "POST", "url": "{{base}}/api/migrate" } }
+        ]
+        }
+    ]
+    }
